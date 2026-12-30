@@ -291,7 +291,7 @@ export function mountStage(canvas: HTMLCanvasElement, { onReady, onSlow }: { onR
     }
     const stretch = Math.min(.1, velocity.length() * .012) + Math.min(0, offset.y) * .45;
     headMesh.scale.set(1 - stretch * .5, 1 + stretch, 1 - stretch * .5);
-    lean.lerp(inside ? pointer : center, 1 - Math.exp(-dt * 4));
+    lean.lerp(inside ? pointer : center, 1 - Math.exp(-dt * 1.5));
     logo.rotation.set(-lean.y * 0.2 + Math.sin(clock * 0.7) * 0.03, lean.x * 0.26 + Math.sin(clock * 0.5) * 0.04, Math.sin(clock * 0.4) * 0.015);
     logo.position.z = 0.78 + Math.sin(clock * 0.9) * 0.07;
     headMesh.position.set(headAt.x + offset.x, headAt.y + offset.y, headAt.z + offset.length() * .25);
